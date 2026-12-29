@@ -8,7 +8,7 @@ const Adminhome = () =>{
             <Adminheader />
             <div className="row m-auto justify-content-center adminhome-base">
                 <div className="col-9 adminhome-main">
-                    Welcome <br />To <br/>Adminstration
+                    Welcome <br />To <br/>Administration
                 </div>
             </div>
         </div>

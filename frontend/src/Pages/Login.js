@@ -3,47 +3,65 @@ import Footer from "../Common/Footer";
 import './Login.css';
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { API_BASE_URL } from "../config";
 
 const Login = () => {
-    let navigate = useNavigate();
-    let [email, setUsername] = useState("");
-    let [password, setPassword] = useState("");
-    let login = async () => {
+    const navigate = useNavigate();
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const login = async (e) => {
+        e.preventDefault();
         try {
-            let result = await fetch(`https://room-booking-api-umber.vercel.app/login`, {
-                method: 'post',
+            const response = await fetch(`${API_BASE_URL}/login`, {
+                method: 'POST',
                 body: JSON.stringify({ email, password }),
                 headers: {
                     'Content-Type': 'application/json'
                 }
             });
-            result = await result.json();
-            console.log(result);
-            if (result.email) {
+            const result = await response.json();
+            if (response.ok && result.email) {
                 localStorage.setItem('user', JSON.stringify(result));
                 navigate('/userhome');
+            } else {
+                alert(result.message || "Email and password do not match");
             }
         } catch {
-            alert("Email and Passwor does not metched");
+            alert("Unable to connect to the server. Please try again.");
         }
-    }
+    };
+
     return (
         <div>
             <Header />
             <div className="row m-auto justify-content-center login-base">
                 <div className="col-5 login-main">
                     <h2 align="center">User Login</h2>
-                        <input type="text" name="username" placeholder="Write Username"
-                            onChange={(e) => setUsername(e.target.value)} value={email} required />
-                        <input type="password" name="pswd" placeholder="Write Password"
-                            onChange={(e) => setPassword(e.target.value)} value={password} required />
-                        <button type="submit" onClick={login}>Login</button>
+                    <form onSubmit={login}>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter Email"
+                            onChange={(e) => setEmail(e.target.value)}
+                            value={email}
+                            required
+                        />
+                        <input
+                            type="password"
+                            name="pswd"
+                            placeholder="Enter Password"
+                            onChange={(e) => setPassword(e.target.value)}
+                            value={password}
+                            required
+                        />
+                        <button type="submit">Login</button>
+                    </form>
                 </div>
             </div>
             <Footer />
         </div>
     );
-}
-
+};
 
 export default Login;

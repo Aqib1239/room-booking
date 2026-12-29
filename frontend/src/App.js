@@ -1,5 +1,5 @@
 import Home from "./Pages/Home";
-import {Route, Routes} from 'react-router-dom';
+import {Navigate, Route, Routes} from 'react-router-dom';
 import Login from "./Pages/Login";
 import Signup from "./Pages/Signup";
 import Userhome from "./Pages/Userhome";
@@ -45,6 +45,7 @@ const App = () =>{
                 <Route path="/login" element={ <Login /> } />
                 <Route path="/signup" element={ <Signup /> } />
                 <Route path="/adminlogin" element={ <Adminlogin /> } />
+                <Route path="*" element={ <Navigate to="/" replace /> } />
             </Routes>
         </div>
     );

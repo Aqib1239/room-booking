@@ -23,12 +23,13 @@
     border-radius: 8px;
     height: 390px;
     width: 60%;
+    background: linear-gradient(135deg, #2b5876, #4e4376);
     animation: demo1 8s alternate linear infinite;
 }
 
 @keyframes demo1{
     0%{
-        background-image: url(https://w0.peakpx.com/wallpaper/683/262/HD-wallpaper-hotel-booking-online-reservation-mobile-application-for-renting-3050891-vector-art-at-vecteezy.jpg);
+        background-image: url(https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=80);
         background-size: 100% 100%;
         box-shadow: 0 0 5px 3px white;
     }

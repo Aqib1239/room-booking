@@ -1,10 +1,14 @@
 import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 
-
-const PrivateRoute = () =>{
-    const user = localStorage.getItem('user');
-    return user ? <Outlet /> : <Navigate to="/login" />
-}
+const PrivateRoute = () => {
+    let user = null;
+    try {
+        user = JSON.parse(localStorage.getItem('user') || 'null');
+    } catch {
+        user = null;
+    }
+    return user && user.email ? <Outlet /> : <Navigate to="/login" replace />;
+};
 
 export default PrivateRoute;

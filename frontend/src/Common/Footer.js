@@ -2,7 +2,7 @@ import './Footer.css';
 
 const Footer = () => {
     return (
-        <div>
+        <div id="footer">
             <div className="container-fluid">
                 <div className="row bg-dark text-light justify-content-around sidebarmain">
                     <div className="col-md-4 footercenterline1">
