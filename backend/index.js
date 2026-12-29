@@ -13,7 +13,7 @@ const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/room-booki
 const defaultOrigins = [
   'http://localhost:3000',
   'http://127.0.0.1:3000',
-  'https://room-booking-frontend.vercel.app',
+  'https://room-booking-smoky.vercel.app',
 ];
 const configuredOrigins = (process.env.CORS_ORIGINS || '')
   .split(',')
